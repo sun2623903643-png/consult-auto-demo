@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你的学习发动机是哪一型？</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#faf6ee;color:#262626}
+.wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+.card{background:#fff;border:2px solid #262626;border-radius:18px;padding:26px 22px;box-shadow:5px 5px 0 #262626}
+h1{font-size:32px;line-height:1.25;margin:6px 0 12px}
+.sub{color:#555;line-height:1.7;font-size:16px}
+.btn{display:block;width:100%;padding:16px;border:2px solid #262626;border-radius:14px;background:#c82832;color:#fff;font-size:18px;font-weight:700;cursor:pointer;margin-top:22px}
+.btn:active{transform:translate(2px,2px)}
+.note{color:#888;font-size:13px;line-height:1.6;margin-top:18px;text-align:center}
+.bar{height:10px;background:#e8e0d0;border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.bar i{display:block;height:100%;background:#c82832;border-radius:99px;transition:width .25s}
+.count{color:#888;font-size:14px}
+.q{font-size:21px;font-weight:700;line-height:1.5;margin:18px 0 20px}
+.opt{display:block;width:100%;text-align:left;padding:16px;margin:0 0 12px;background:#fff;border:2px solid #ddd2bd;border-radius:14px;font-size:16px;line-height:1.5;cursor:pointer;color:#262626}
+.opt:active,.opt.sel{border-color:#c82832;background:#fdf0f0}
+.back{background:none;border:none;color:#888;font-size:15px;padding:10px 0;cursor:pointer}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;color:#fff;font-size:14px;font-weight:700}
+.big{font-size:34px;font-weight:800;margin:12px 0 4px}
+.slogan{color:#555;font-size:17px;margin-bottom:6px}
+.scores{margin:20px 0}
+.srow{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:15px}
+.srow b{width:86px;font-weight:600}
+.sbar{flex:1;height:12px;background:#eee5d3;border-radius:99px;overflow:hidden}
+.sbar i{display:block;height:100%}
+.sec{margin-top:22px}
+.sec h3{font-size:18px;margin:0 0 8px}
+.sec p,.sec li{line-height:1.75;font-size:16px;color:#333}
+.sec ul{padding-left:20px;margin:6px 0}
+.shot{border:2px dashed #c9bda3;border-radius:14px;padding:16px;text-align:center;color:#777;font-size:14px;margin-top:24px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var QUESTIONS=[["老师讲一个新概念，你最希望他先做什么？", ["画一张结构图", "口头举个生活例子", "把定义写在黑板上", "让我们做道小题试试"]], ["背10个新单词，你的第一反应是？", ["看词形和词根联想画面", "读出声，听自己的发音", "抄一遍并写中文释义", "造句或做填空题"]], ["复习一章内容，你最信任哪种痕迹？", ["荧光笔划的重点和图表", "录音回放和跟读记录", "自己整理的笔记清单", "错题本和练习记录"]], ["听力听不懂时，你通常怎么补？", ["看原文对照画面场景", "逐句精听、影子跟读", "把生词抄下来查意思", "反复做同类题找规律"]], ["选自习位置，你偏好？", ["光线好、能摊开资料", "能小声读出声的角落", "桌面整洁、文具齐全", "可以走动或站着学的地方"]], ["记一个公式，你靠的是？", ["记住它在书页上的位置和形状", "念几遍顺口溜", "推导过程写一遍", "套题算几道就记住了"]], ["小组讨论时你常扮演？", ["画图把大家想法串起来", "复述总结大家说的话", "记笔记列待办", "提议先试一个方案"]], ["看教学视频，你最受不了？", ["全是字幕没有图示", "语速太快听不清", "没有讲义和提纲", "讲半天不给例题"]], ["考试前一晚，你会？", ["翻思维导图和错题截图", "听自己录的重点音频", "过一遍手写清单打勾", "限时刷一套卷子"]], ["学一个新软件，你先？", ["看界面截图教程", "找视频跟着听讲解", "读官方文档做笔记", "直接上手点，错了再查"]], ["朋友给你指路，你更容易记住？", ["他画的简图", "他口头说的顺序", "他发来的文字地址", "跟着走一遍就记住了"]], ["读一篇长文章，你习惯？", ["先看标题图表扫结构", "默读出声才进脑子", "边读边划线批注", "读完立刻做题检验"]], ["背课文/演讲稿，你的方法是？", ["分段配画面联想", "反复朗读录音回听", "抄写关键词串联", "对着镜子演练几遍"]], ["做错一道题，你最想知道？", ["正确解法的图示步骤", "老师口头讲的思路", "解析文字版收藏", "同类题再练三道"]], ["你的书桌上最不能少？", ["彩色笔和便利贴", "耳机", "笔记本和清单本", "计时器和草稿纸"]], ["学历史事件，你记得最牢的是？", ["时间轴和地图", "老师讲的故事细节", "自己列的事件表", "做过的材料分析题"]], ["注意力开始涣散时，什么能拉回你？", ["换个颜色重新标重点", "站起来读出声", "把任务拆成小清单", "换成做题模式限时挑战"]], ["选网课，你最看重？", ["课件图做得清楚", "老师声音和节奏", "配套讲义可打印", "题库和练习量"]], ["记人名和脸，你靠？", ["长相特征和座位图", "听过他自我介绍", "把名字写下来", "一起做过事就记住"]], ["准备汇报PPT，你先做？", ["定版式和配图", "练讲稿顺逻辑", "写大纲列要点", "做一版先讲给朋友听"]], ["单词App你最常用功能？", ["图片联想和词根图", "发音跟读", "生词本导出抄写", "拼写闯关和测试"]], ["理解抽象概念时，什么最帮你？", ["类比图和模型", "生活化比喻讲解", "定义拆解成条目", "具体案例动手验证"]], ["复习计划你喜欢？", ["一张总览图贴墙上", "每天固定时段听读", "每日清单逐项打勾", "按套题进度推进"]], ["学完一个知识点，怎样算学会了？", ["能画出它的结构图", "能讲给别人听", "能默写要点", "能独立做对新题"]]], TYPES=[["视觉地图型", "你的记忆开关是画面", ["你天生对结构和位置敏感：图表、颜色、版面布局都能变成记忆锚点。听课走神往往不是不认真，而是信息没有落成图。", "背词打法：词根词缀图、主题分组表、把生词贴到场景图里；复习时看总览图而不是逐页翻书。", "刷题打法：错题按题型画分布图，哪类错得多一眼可见；阅读先扫标题和段落结构再精读。", "听力打法：听前先看选项画场景，听时在草稿纸上速记关键词位置。", "容易踩的坑：笔记做得太漂亮、时间全花在排版上。图是工具，画完要合上书复述一遍才算学过。"]], ["听觉回声型", "你的记忆开关是声音", ["你对语音和节奏敏感：听一遍、读出声，信息就进去了；默读和抄写对你效率最低。", "背词打法：跟读发音+例句朗读，用录音自测；音标和听力对齐（美式音标配美音听力）。", "刷题打法：做完题把解析读出声讲给自己听，讲不顺的地方就是没懂的地方。", "听力打法：这是你的主场，逐句精听+影子跟读，信号词（转折、强调、结论）听熟。", "容易踩的坑：只听不写，拼写和书面表达会拖后腿。每周留两次限时写作补短板。"]], ["读写清单型", "你的记忆开关是文字", ["你靠书写和条目化安放知识：写下来、列成清单、逐项打勾，焦虑感立刻下降，记忆也更牢。", "背词打法：手写新词+遮中文自测，卡住的词重写3遍；只抄当天新词，不抄整本词表。", "刷题打法：错题抄题干关键词和错因，一行一条；考前只看错因清单。", "听力打法：听写训练最适合你，听一句写一句，对照原文标出没听出的连读。", "容易踩的坑：抄写变体力活。抄完必须遮住自测，测不出的才重抄，否则是假努力。"]], ["行动实验型", "你的记忆开关是动手", ["你在做中学得最快：纯看书五分钟犯困，一做题立刻清醒。反馈越即时，你越投入。", "背词打法：用填空、造句、拼写闯关代替抄写；生词放进题目里反复遇见。", "刷题打法：限时套题+立刻对答案复盘，把复盘当第二场考试；同类题连刷三道形成手感。", "听力打法：听完马上做题，错题回放定位那一句，反复听到达成条件反射。", "容易踩的坑：只刷题不总结，错的还是错。每套题留15分钟写三条教训，再开下一套。"]]], PLAN=["第1天：按主型打法背30个新词，记录用时和记住的数量。", "第2天：限时做一篇阅读，用主型方法复盘错题。", "第3天：听力精听一篇，标出信号词和没听出的连读。", "第4天：复习第1天的词，遮住自测，卡住的单独处理。", "第5天：选词填空一篇，先标词性再做题，验证方法。", "第6天：写一篇150词短文，套观点+两理由+结论结构。", "第7天：小复盘——哪种打法最省时记得最牢，下周只保留它。"];
+var COLORS=["#2e6fb7","#2e9e6b","#b7791f","#8e44ad"];
+var answers=[], cur=0, app=document.getElementById('app');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function start(){
+  app.innerHTML='<div class="card"><h1>你的学习发动机<br>是哪一型？</h1>'
+  +'<p class="sub">背了就忘、刷题犯困，可能不是你不努力，是打法对不上。</p>'
+  +'<p class="sub">24道题，凭第一反应选，别想「应该选哪个」。大概5分钟，做完直接出结果。</p>'
+  +'<button class="btn" onclick="cur=0;answers=[];showQ()">开始测</button>'
+  +'<p class="note">娱乐向自我探索，不是心理测评，也不做诊断，结果看看就好<br>一个四级470、刚考完六级的学生整理的</p></div>';
+}
+function showQ(){
+  var q=QUESTIONS[cur], pct=Math.round(cur/24*100);
+  var h='<div class="count">第 '+(cur+1)+' / 24 题</div><div class="bar"><i style="width:'+pct+'%"></i></div>'
+  +'<div class="q">'+esc(q[0])+'</div>';
+  q[1].forEach(function(o,i){
+    h+='<button class="opt'+(answers[cur]===i?' sel':'')+'" onclick="pick('+i+')">'+'ABCD'[i]+'. '+esc(o)+'</button>';
+  });
+  if(cur>0) h+='<button class="back" onclick="cur--;showQ()">← 上一题</button>';
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+function pick(i){
+  answers[cur]=i;
+  if(cur<23){cur++;showQ();} else result();
+}
+function score(ans){
+  var s=[0,0,0,0];
+  ans.forEach(function(a){s[a]++});
+  var order=[0,1,2,3].sort(function(x,y){return s[y]-s[x]||x-y});
+  return {scores:s, main:order[0], sub:order[1]};
+}
+function result(){
+  var r=score(answers), m=TYPES[r.main], s=TYPES[r.sub];
+  var h='<div class="card"><span class="tag" style="background:'+COLORS[r.main]+'">主型</span>'
+  +'<div class="big">'+esc(m[0])+'</div><div class="slogan">'+esc(m[1])+'</div>'
+  +'<p class="sub">副型是<b>'+esc(s[0])+'</b>（'+esc(s[1])+'）'
+  +(r.scores[r.main]-r.scores[r.sub]<=2?'，跟主型差得不多，你算混合型，两边的打法都能混着用。':'。')+'</p>'
+  +'<div class="scores">';
+  TYPES.forEach(function(t,i){
+    h+='<div class="srow"><b>'+esc(t[0])+'</b><div class="sbar"><i style="width:'+(r.scores[i]/24*100)+'%;background:'+COLORS[i]+'"></i></div><span>'+r.scores[i]+'次</span></div>';
+  });
+  h+='</div>';
+  m[2].forEach(function(p){h+='<div class="sec"><p>'+esc(p)+'</p></div>'});
+  h+='<div class="sec"><h3>副型也瞄一眼：'+esc(s[0])+'</h3><p>'+esc(s[2][0])+'</p></div>';
+  h+='<div class="sec"><h3>先试一周再说</h3><p>测完别光看结果。按主型的打法试7天，记得牢、用时短，就固定下来；没感觉就换副型的再试一周。</p><ul>';
+  PLAN.forEach(function(p){h+='<li>'+esc(p)+'</li>'});
+  h+='</ul></div>';
+  h+='<div class="shot">我是'+esc(m[0])+'，副型'+esc(s[0])+'<br>截图发评论区，看看谁跟你一型</div>';
+  h+='<button class="btn" onclick="start()">再测一次</button>'
+  +'<p class="note">风格没有高下，适合才算数。祝备考顺利。</p></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+start();
+</script>
+</body>
+</html>
